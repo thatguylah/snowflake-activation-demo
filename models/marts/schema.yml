@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: fct_daily_sales
+    description: >
+      Daily net revenue, units and orders by region, nation and customer segment.
+      Excludes returned lines and pending orders (rules reverse engineered from
+      LEGACY.SP_LOAD_DAILY_SALES and signed off).
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['AFRICA','AMERICA','ASIA','EUROPE','MIDDLE EAST','UNKNOWN']
+      - name: net_revenue
+        tests: [not_null]

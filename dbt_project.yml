@@ -1,0 +1,11 @@
+name: activation_demo
+version: '1.0.0'
+profile: activation_demo
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  activation_demo:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: incremental

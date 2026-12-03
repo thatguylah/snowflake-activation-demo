@@ -1,0 +1,13 @@
+# dbt Projects on Snowflake runs inside your account, so account and user are not needed.
+activation_demo:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: 'not needed'
+      user: 'not needed'
+      role: ACCOUNTADMIN
+      warehouse: DEMO_WH
+      database: ACTIVATION_DEMO
+      schema: ANALYTICS
+      threads: 4
